@@ -1,0 +1,141 @@
+ADAM BETA -- versão "chave e cadeado" -- pacote para o GitHub / Streamlit Cloud
+14/11/2026 · atualizado em 15/12/2026 (456 blocos -- a cópia daqui é igual à do Mongo da nuvem)
+
+Novo em 11/12:
+  - Tudo que ele fala passa pelos blocos: as falas que ainda eram roteiro fixo
+    viraram blocos de função (texto, reação, contexto e pensamento). São 58 da
+    revisão na conversa ("Guardo assim?", "Anotei", "Guardado"...) e mais 81
+    (completar dados, pedir ensino, variações, palpites, cancelar, Livro de
+    Lux...). Todas as 291 falas abrem pela chave delas. Contexto e pensamento
+    foram escritos pelo Claude e estão marcados pra você avaliar.
+  - Correção de campo em qualquer lugar da frase, com as suas palavras (que
+    moram em blocos): "Ainda não. Na verdade você pode responder: Olá. ^^".
+    As aspas marcam o valor e o que vem depois delas é a emoção:
+    a resposta é "Olá" :3  ->  resposta “Olá”, emoção :3.
+  - A emoção no FIM da frase (emoji, :3, ^^, *reação escrita*) vira a reação
+    sozinha -- não precisa mais dizer "a emoção é...".
+  - "Ainda não" virou um "não" (variação do bloco do "Não é isso"). O que ele
+    quer dizer pra você ("Está quase lá mas falta um toque.") ficou como
+    lição, com as suas palavras.
+  - Analisar a frase semelhante: "existe uma frase semelhante em sua memória
+    pode analisar?" (sozinha ou depois de "Sim, mas..."). Ele procura nos
+    blocos a frase com as mesmas palavras na mesma ordem (a sua emoção
+    desempata), mostra o que muda e o sentido, e pergunta "A sua quer dizer o
+    mesmo?". Sim = um BLOCO NOVO em estudo (nunca variação); não = ele pergunta
+    o que você quis dizer.
+  - Botão ✏️ Editar na sua última mensagem: reescreve e reenvia -- a conversa
+    volta pra antes dela (perguntas dele, sinapses, revisão). Se a mensagem já
+    guardou algo no IM/IDA, não dá pra reescrever por ali.
+  - Conserto: o erro do cache depois do treino (CacheReplayClosureError) sumiu
+    -- a barra de carregamento continua.
+
+Novo em 08/12:
+  - App leve (notebook + celular): os blocos são lidos uma vez e ficam na
+    memória ("🔄 Recarregar os blocos" relê o que mudou por fora); cada aba se
+    refaz sozinha; Blocos e Temperatura mostram 10 blocos por página; os mapas
+    3D só aparecem quando você liga. Um clique foi de ~7 s pra ~0,7 s.
+  - Corrigir o Adam pela conversa (não só pela aba): editar as partes de um
+    texto antes de guardar (juntar, dividir, tirar, mover, e corrigir reação,
+    falante, contexto, pensamento, texto ou tipo da parte N), "mostra as suas
+    falas" + "sua fala N é: ...", e "desfaz". As palavras de cada ação moram
+    em blocos.
+  - Regras de quebra do texto como blocos ("sempre divide nos pontos", "não
+    separa as aspas"): o bloco existir = a regra vale.
+  - Os parágrafos terminam no último ponto antes da quebra pro próximo.
+  - Mais blocos de conversa do dia a dia (escritos pelo Claude, aguardando a
+    sua avaliação) + a fala do espelho (sem chave, ele devolve a sua frase
+    como você escreveu, com a emoção, e depois analisa).
+
+Novo em 26/11 (à noite):
+  - Sem atalhos fora do INSEPA: a sinapse é o encadeamento (palavra +
+    marcador, lado de bloco com lado de bloco) e só se fortalece quando uma
+    chave abre. O "sim" e o "não" são lidos só pelas chaves dos blocos de
+    gatilho ("Sim", "Acertou sim.", "Não é isso"...).
+  - As tabelas de frases viraram gatilhos (desistir, encerrar, frase certa,
+    destino IDA/bloco), com as variações.
+  - Famílias de reação nos blocos da conversa (vars e multivars) e a sua
+    curiosidade: ">.>" e "Intrigada" na família do 🤔.
+  - "Como você classifica isso?": a classe de um bloco são os quatro campos
+    (texto, reação, contexto, pensamento).
+  - Cada pronome tem o seu bloco (ela, ele, eu, elas, eles).
+
+Novo em 26/11:
+  - Sem a chave exata, nenhum bloco pronto fala: ele diz "Hm... Não conheço bem
+    essa expressão" e mostra como entendeu cada parte (pelos blocos: contexto,
+    pensamento, emoção) e pergunta "Acertei?". O detalhe fica no "O que ele
+    entendeu".
+  - A intenção vem do contexto, do pensamento e da emoção dos blocos (não mais
+    de uma tabela de palavras).
+  - Blocos de função também só abrem por chave: os gatilhos pela frase dela
+    (texto + reação) e as falas pela chave interna (cofre das falas).
+  - Uma chave, uma porta: se a mesma chave estiver em mais de um bloco, abre o
+    que vem logo depois, nos marcadores, da última fala dele.
+  - O app mostra se o Mongo está conectado (🟢) ou não (🔴).
+
+Novo em 24/11:
+  - Barra de carregamento: ao ler um conto/livro (página por página no PDF),
+    ao separar os trechos, no "pode guardar todos" (trecho por trecho) e
+    quando o cérebro aprende os blocos novos. Na conversa normal ela não aparece.
+  - Contos e livros do Codex Lux entram por blocos de função: cada fala é um
+    bloco, e a saída de uma fala é a fala seguinte. O título fica no
+    pensamento, com o significado dele. "Parte 1/2" ou números romanos ligam
+    as partes.
+  - O cérebro treinado também fica salvo no Mongo: depois de um reboot do
+    Cloud, ele carrega de lá sem retreinar.
+  - Temperatura: todo campo preenchido soma o peso dele (texto 15, reação 15,
+    contexto 10 mesmo neutro, pensamento 30). Só soma, nunca divide.
+
+Novo em 17/11:
+  - Regra de ouro: a pontuação conta sempre na chave; a versão sem pontuação de
+    cada frase é multivar do próprio bloco (nunca chave de outro bloco).
+  - A chave é Texto + Reação. Reação: original (ex. 😊), var (carinha, ex. :3,
+    ^-^, >.>) e multivar (emoção escrita, ex. *Alegria gentil*). Depois da chave
+    certinha, ele pergunta pelas variações do texto e da reação.
+  - O "quase" virou blocos de função, em linguagem de conversa: "Acertou sim."
+    (positivo) e "Não era isso que eu queria dizer" (negativo, abre a correção)
+    são blocos diferentes. "salva isso" gera um bloco de aprendizado.
+  - Variações não têm marcadores: moram no bloco delas e herdam o contexto e o
+    pensamento dele.
+  - O app importa o pandas logo no começo (evita o erro "partially initialized").
+
+Novo em 16/11:
+  - A emoção pode vir em qualquer posição da frase (emoji, :3, html, *reação
+    escrita*): ela vai pro marcador dela, e a chave é a mesma.
+  - Duas emoções juntas (":3 Olá Adam ^^") são quebra de protocolo: não abrem
+    uma chave de uma emoção só.
+  - "****" (asteriscos soltos) é ruído: ignorado.
+  - A pontuação fica guardada no bloco, mas não muda a chave: a chave é cada
+    palavra no seu marcador + a emoção. >:( é lido como uma reação inteira.
+  - Quando a chave quase bate, ele diz exatamente o que difere.
+  - A chave mostrada é só texto + reação (ex.: bloco 2 = 0.18…0.20).
+
+Subir TODOS os arquivos desta pasta para o repositório (substituindo os antigos).
+
+No Streamlit Cloud:
+  Main file path:  persona_adam.py
+  Secrets:         MONGO_URI = "<o mesmo endereço do Mongo da nuvem>"
+  Depois: Manage app -> Reboot app
+  (o requirements.txt agora tem python-docx e pypdf: o Cloud instala sozinho no reboot)
+
+O protótipo usa SEMPRE o banco "insepa_prototipo_muro" no Mongo -- nunca o
+"adam_lovely" do Adam real, mesmo que os Secrets tenham outro MONGO_DB.
+
+O que esta versão tem de novo:
+  - Cofre (Camada 4, chave e cadeado): a chave é cada palavra no seu marcador,
+    em ordem, com toda a pontuação, mais a emoção. Só a chave exata abre a
+    porta dela. Chave que quase bate: ele diz por que não abriu e pergunta
+    "acertei?"; um quase confirmado vira um BLOCO NOVO em estudo, nunca
+    variação do outro.
+  - Variação (var de palavra / multivar de frase) só depois da chave 100%.
+  - Blocos com objetivo: criar história, guardar texto, alimentar o corpus.
+  - Um "não" abre a edição; só vira definitivo depois de muitas correções.
+  - Os palpites só abrem quando ela pede (bloco que ativa isso).
+  - O chat aceita anexo: .txt, .md, .docx (Word), .pdf, .odt.
+  - Lições da criadora (as palavras dela) guiando cada função.
+
+Os dados de verdade ficam no Mongo da nuvem. Os .json daqui são só a cópia de
+segurança, usada se o Mongo estiver fora do ar. O cerebro_adam_ckpt.pt é o
+cérebro já treinado: com ele o app abre sem treinar do zero, e cada dado novo
+é só acoplado (alguns segundos).
+
+Nesta pasta NÃO tem senha. Nunca suba a pasta .streamlit.
