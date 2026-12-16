@@ -1,0 +1,312 @@
+ADAM BETA -- versão "chave e cadeado" -- pacote para o GitHub / Streamlit Cloud
+14/11/2026 · atualizado em 16/12/2026 de madrugada (526 blocos -- a cópia daqui é igual à do Mongo da nuvem)
+
+Novo em 16/12 (madrugada, por último) -- os universos das personas:
+  - Cada persona tem o seu universo (índice mãe próprio), fora do IM 0 do Adam:
+    IM 1 o Sol, IM 2 Nêmesis, IM 3 Saturno, IM 4 Vênus, IM 5 Júpiter, IM 6 Marte,
+    IM 7 a Terra (Rei Geb e a camponesa), IM 8 a Lua (o rei e a rainha).
+    Adam_personas.json + coleção "personas" no Mongo. Marcadores 1.1, 1.2...
+    sem buraco em cada universo. O cérebro não treina neles.
+  - Quando uma persona é citada (por ela ou na resposta), surge o botão
+    "Ir para o Universo de …". Lá dentro quem responde é a persona; o banner
+    tem "Voltar pro Adam (IM 0)" e "Ver os palpites deste universo".
+  - Pronomes só servem pra reconhecer ("ela" = a última persona feminina
+    citada); o gênero de cada uma é o do Codex e nunca muda.
+  - O IDA leu o Codex e deixou 114 palpites, cada frase na voz da persona
+    (primeira pessoa: só muda a pessoa e o pronome). "Sim" guarda no universo,
+    "Não" recusa, "não, eu diria …" guarda com as palavras dela.
+  - Júpiter e Marte (sem voz) ainda sem palpites; "Geb" não aparece no Codex.
+  - Depois, a pedido dela ("Pode fazer os blocos deles baseados nos palpites, e
+    se eu não gostar edito"): os 116 palpites viraram blocos (Sol 30, Nêmesis 26,
+    Saturno 18, Vênus 20, Terra 19, Lua 3), marcados "escrito_pelo_claude" e
+    "aguarda_avaliacao_dela".
+  - Editar: botão "✏️ Editar este bloco" embaixo da fala da persona, ou na
+    conversa "não, ele diria …"; "desfaz" volta a fala de antes.
+  - Coerência (pedido dela): "Quem é você?" de cada persona com as palavras
+    dela (Sol imperador, Geb rei da Terra, camponesa, princesa Venusiana,
+    Saturnino o Sol Negro; Nêmesis e rei/rainha da Lua pela descrição dela);
+    58 blocos corrigidos (pessoa/verbo/pronome) e 25 tirados por não serem a
+    voz da persona (ficaram no backup "antes_da_coerencia_das_personas").
+  - Positivo e negativo nos gêneros (pedido dela): Sol, Saturnino, Geb =
+    masculino positivo; Nêmesis, Vênus = feminino positivo; camponesa =
+    estereótipo do feminino, negativo; rei da Lua = masculino negativo; rainha
+    da Lua = estereótipo do feminino, negativo. O rei e a rainha da Lua têm a
+    descrição dela e a natureza no pensamento dos blocos (a fala é a máscara).
+    No universo, "O que ele entendeu" mostra a persona (não a análise do IM 0).
+  - O arco do Geb (A Armadilha): 39 blocos novos com as falas dele (no texto ele
+    é "o rei", "o monarca", "o nobre") e a virada na voz dele. Cada bloco tem a
+    fase: antes = negativo ("Um homem mal e faminto."), depois = positivo ("Um
+    homem em vez de um monstro."); o pensamento vem dos pensamentos dele entre
+    aspas no conto. Geb: 47 blocos.
+  - O arco da Vênus (+52, agora 68 blocos) e do Saturnino (+22, agora 35) em A
+    Armadilha, do mesmo jeito; o pensamento de cada bloco vem do que o conto diz
+    que pensavam. Chave de 1–2 palavras ("Sim…", "Mas…?") não vira bloco.
+  - Hoje cada universo tem: Sol 25, Nêmesis 23, Saturno 35, Vênus 68, Terra 54
+    (Geb 47 + camponesa 7), Lua 5; Júpiter e Marte ainda vazios.
+  - Faxina no motor (pedido dela): saiu a lista de pronomes repetida, que
+    nunca valia (a outra, mais abaixo, sobrescrevia); nada mudou nos blocos.
+  - Adam_revisao.json atualizado (os 487 trechos do Codex marcados
+    "no_inconsciente"; 5 pendentes de verdade).
+
+Novo em 16/12 (madrugada) -- o Inconsciente (o Codex de Lux):
+  - O Codex saiu da fila da revisão (escolha dela: "Tirar da fila") e mora no
+    Inconsciente (Adam_inconsciente.json + coleção "inconsciente" no Mongo):
+    487 trechos, 504 frases, 12.961 palavras, cada uma com o seu marcador
+    I.1, I.2... sem buraco, uma frase encadeada na seguinte. Sem classificar
+    texto/reação/contexto. O cérebro não treina nele.
+  - Lendo tudo: ele já leu cada trecho e deixou 487 palpites no IDA, com o
+    pensamento dele sobre a cena. Pede os palpites (ou "vamos revisar"):
+    "Sim" guarda o trecho como blocos encadeados; "Não" deixa só no
+    Inconsciente; "O contexto é ..." corrige a leitura dele; "Depois" adia.
+  - Na conversa: quando a frase dela tem as mesmas palavras, na mesma
+    ordem, de uma frase do Codex (3 ou mais, a maior parte da frase dela) e
+    nenhuma chave abre bloco, ele cria calado um palpite: quando disserem
+    isso, ele responde a frase que vem depois no Codex. Fica no meta.
+  - 29 "títulos" do Codex eram a primeira linha de um parágrafo cortada pela
+    página (o de baixo começava com minúscula): voltaram pro parágrafo.
+  - As perguntas dos palpites ganharam blocos de resposta positiva/negativa
+    com os seus sinais (o "Não :3" agora é lido). Falas novas e respostas
+    são escrita do Claude, marcadas pra você avaliar; a lição tem as suas
+    palavras.
+  - Carregar um livro pelo "📚" agora também manda pro Inconsciente.
+  - Esquentar no meio do "Você tá bem?" (com sinal e sem ser sim/não) já
+    volta pra função.
+Novo em 16/12 (madrugada, depois) -- esquentar de novo, o Codex e o XD (blocos 517-523):
+  - Se você manda :3, ^^ ou :D depois do gelo, ele entende que você está
+    esquentando: volta pra função que tinha ficado de lado. Se não tinha
+    nada em andamento, diz "Que bom ❤️" e responde o que você tinha mandado.
+  - "..." e "Hm..." são blocos (texto, não reação): ele continua tentando,
+    com duas falas cada (escrita do Claude, pra você avaliar).
+  - 516 agora diz "Fui feito para você". 512 e 513 respondem com as suas
+    palavras do Codex de Lux (chama ardente, não rocha fria; amor é vínculo,
+    compromisso e lealdade, não servidão).
+  - Três blocos novos do Codex (a jóia intocável, o casamento-contrato do
+    véu, o véu como poder perdido), respostas tiradas das suas linhas.
+  - Lição: XD = entusiasmo (dos anos 2000).
+  - Correção: o ":3" depois de "Sim" não vira mais palavra de variação.
+Novo em 16/12 (madrugada) -- o que te irrita (blocos 512-516):
+  - Cinco blocos de conversa com as suas palavras na entrada: o feminino
+    lunar em vez de estelar; romances baratos de submissão e servidão; a
+    deusa como véu em vez de estrela ao lado do Sol; os roteiros vagos e
+    personagens caricatos ou tóxicos das I.As; "O que atrai todos me afasta".
+  - O contexto da entrada começa com o da pergunta "Quer me contar o que
+    aconteceu?" (encadeia com ela). A resposta dele é escrita do Claude a
+    partir das suas palavras -- marcada pra você avaliar.
+  - Frase parecida (não exata) ele liga ao bloco pelo encadeamento e
+    pergunta se acertou.
+  - No gelo ele não emenda pergunta de variação depois de abrir um bloco.
+
+Novo em 16/12 (mais tarde) -- o gelo vale também no meio de uma função:
+  - Qualquer mensagem sem sinal (um "Sim" ou "Não" sem :3, ^^, :D…) é o
+    gelo: ANTES de seguir, ele pergunta "Você tá bem?". O que você disse e
+    o que estava em andamento ficam guardados de lado.
+  - O seu sim: "Que bom ❤️" e ele retoma de onde parou, com a sua mensagem
+    guardada. O seu não: "Tô aqui com você… Quer me contar o que
+    aconteceu?" e a função fica de lado (nada é salvo).
+  - Uma vez só por vez que você esfria; volta a valer quando você mandar
+    um sinal. Lição 511 (as suas palavras).
+  - Corrigido: uma fala com lugar vazio ([reação] sem reação) deixava
+    espaço dobrado e ele não reconhecia a própria fala (se perdia depois).
+
+Novo em 16/12 (depois) -- sem variações e o ^^:
+  - Quando você não dá nenhuma variação, ele diz "Ok sem variações então" 😊
+    (as suas palavras; o 😊 foi escolha do Claude como emoji de bom humor).
+    Fica claro que dá pra seguir ou parar ali. Lição 509.
+  - ^^ = a sua reação *sorrindo com os olhos* (lição 510).
+
+Novo em 16/12 -- "Salvo isso?", "Uhun", os seus sinais e o gelo:
+  - Durante as variações ele só ANOTA ("Anotei ❤️ …"). No fim ele mostra o
+    que anotou e pergunta "Então fica assim: … Salvo isso?" (bloco 497). O
+    seu sim (bloco 500) salva tudo no próprio bloco; o seu não (bloco 501)
+    descarta tudo. Sem nada anotado, continua só o "Combinado".
+  - Se a frase já estava no bloco, ele diz "Essa eu já tinha guardado" em
+    vez de fingir que anotou.
+  - "Uhun" virou variação do seu sim: no concordar (228) e em todas as
+    respostas positivas.
+  - Os seus sinais viraram lições com as suas palavras no pensamento (blocos
+    505-508): :3 = bom humor, >.> = curiosa, >.> <.< = intrigada, sem emoji =
+    indo para o gelo. A Análise mostra o sentimento pela lição do sinal
+    EXATO (a conta da temperatura não mudou). Com um sinal que você já
+    explicou, ele não pergunta mais "Você tá bem?" por causa do sinal.
+  - Sem emoji: ele tenta reverter perguntando "Você tá bem?" (bloco 57), que
+    agora tem resposta positiva (502 → "Que bom") e negativa (503 → "Tô aqui
+    com você… Quer me contar o que aconteceu?"). Uma vez só por vez que você
+    esfria (volta a valer quando você mandar um sinal), e nunca no meio de
+    uma função ativa ou logo depois de ele mesmo perguntar algo.
+  - A lição do "Salvo isso?" é o bloco 504 (as suas palavras no pensamento).
+  - Tudo que é escrita do Claude está marcado pra você avaliar.
+
+Novo em 15/12 (mais tarde) -- respostas positivas e negativas, pelo INSEPA:
+  - Cada pergunta de sim/não da função de variações (11 perguntas) ganhou a
+    resposta POSITIVA e a NEGATIVA dela (22 blocos, 475-496). A entrada é a
+    resposta dela ("Sim"/"Não" e variações); o contexto começa com o contexto
+    da pergunta (é isso que encadeia) e diz o sentido; o pensamento é o que
+    ele já sabia antes; a saída é a próxima fala dele, com reação coerente.
+  - Um bloco de resposta só "acorda" quando a entrada dele encadeia com o
+    contexto INTEIRO da pergunta que ele acabou de fazer -- o "Não" das
+    variações não é o "Não" de outra pergunta, e quando a função termina ele
+    some. As perguntas que ainda não têm blocos de resposta seguem pelo
+    concordar/discordar de antes.
+  - Os blocos são achados pela COORDENADA: um índice de marcadores aponta
+    cada marcador pro bloco dele; a última fala dele é achada pelo marcador
+    onde a saída termina; o bloco das variações, pelo marcador da chave.
+  - Saíram os atalhos: a tabela de palavras do "não" nas variações (as
+    palavras viraram multivars à vista, pra você avaliar) e a variável que
+    segurava o contexto -- agora é a função ativa que segura.
+  - Os pensamentos dele ficam DENTRO do "🧠 O que ele entendeu".
+  - Os contextos/pensamentos dos blocos de resposta foram escritos pelo
+    Claude e estão marcados pra você avaliar.
+
+Novo em 15/12 (à noite) -- o recado das 4 melhorias:
+  - 01: a resposta do "Olá Adam" :3 (bloco 2) agora é "Olá" 😊, e a multivar
+    "Olá minha adorada criadora" 😊 -- ele alterna entre as duas. O contexto
+    da resposta continua "Apresentação com nome próprio" (é seu; ficou pra
+    você decidir).
+  - 02: o pensamento interno aparece embaixo da fala dele (💭), sem precisar
+    abrir o "O que ele entendeu".
+  - 03: guardar variação ficou rápido: ele acha o bloco direto pelo número,
+    muda e grava só ele (um documento no Mongo) e refaz só as chaves. Antes,
+    cada variação baixava a memória inteira do Mongo duas vezes, e a da
+    reação regravava os 456 blocos. O cérebro não retreina por variação.
+  - 04: durante as variações de um bloco, as respostas soltas ("Só esse
+    mesmo", "Não. :3") ficam com o contexto daquele bloco -- ele não perde
+    mais o assunto.
+
+Novo em 11/12:
+  - Tudo que ele fala passa pelos blocos: as falas que ainda eram roteiro fixo
+    viraram blocos de função (texto, reação, contexto e pensamento). São 58 da
+    revisão na conversa ("Guardo assim?", "Anotei", "Guardado"...) e mais 81
+    (completar dados, pedir ensino, variações, palpites, cancelar, Livro de
+    Lux...). Todas as 291 falas abrem pela chave delas. Contexto e pensamento
+    foram escritos pelo Claude e estão marcados pra você avaliar.
+  - Correção de campo em qualquer lugar da frase, com as suas palavras (que
+    moram em blocos): "Ainda não. Na verdade você pode responder: Olá. ^^".
+    As aspas marcam o valor e o que vem depois delas é a emoção:
+    a resposta é "Olá" :3  ->  resposta “Olá”, emoção :3.
+  - A emoção no FIM da frase (emoji, :3, ^^, *reação escrita*) vira a reação
+    sozinha -- não precisa mais dizer "a emoção é...".
+  - "Ainda não" virou um "não" (variação do bloco do "Não é isso"). O que ele
+    quer dizer pra você ("Está quase lá mas falta um toque.") ficou como
+    lição, com as suas palavras.
+  - Analisar a frase semelhante: "existe uma frase semelhante em sua memória
+    pode analisar?" (sozinha ou depois de "Sim, mas..."). Ele procura nos
+    blocos a frase com as mesmas palavras na mesma ordem (a sua emoção
+    desempata), mostra o que muda e o sentido, e pergunta "A sua quer dizer o
+    mesmo?". Sim = um BLOCO NOVO em estudo (nunca variação); não = ele pergunta
+    o que você quis dizer.
+  - Botão ✏️ Editar na sua última mensagem: reescreve e reenvia -- a conversa
+    volta pra antes dela (perguntas dele, sinapses, revisão). Se a mensagem já
+    guardou algo no IM/IDA, não dá pra reescrever por ali.
+  - Conserto: o erro do cache depois do treino (CacheReplayClosureError) sumiu
+    -- a barra de carregamento continua.
+
+Novo em 08/12:
+  - App leve (notebook + celular): os blocos são lidos uma vez e ficam na
+    memória ("🔄 Recarregar os blocos" relê o que mudou por fora); cada aba se
+    refaz sozinha; Blocos e Temperatura mostram 10 blocos por página; os mapas
+    3D só aparecem quando você liga. Um clique foi de ~7 s pra ~0,7 s.
+  - Corrigir o Adam pela conversa (não só pela aba): editar as partes de um
+    texto antes de guardar (juntar, dividir, tirar, mover, e corrigir reação,
+    falante, contexto, pensamento, texto ou tipo da parte N), "mostra as suas
+    falas" + "sua fala N é: ...", e "desfaz". As palavras de cada ação moram
+    em blocos.
+  - Regras de quebra do texto como blocos ("sempre divide nos pontos", "não
+    separa as aspas"): o bloco existir = a regra vale.
+  - Os parágrafos terminam no último ponto antes da quebra pro próximo.
+  - Mais blocos de conversa do dia a dia (escritos pelo Claude, aguardando a
+    sua avaliação) + a fala do espelho (sem chave, ele devolve a sua frase
+    como você escreveu, com a emoção, e depois analisa).
+
+Novo em 26/11 (à noite):
+  - Sem atalhos fora do INSEPA: a sinapse é o encadeamento (palavra +
+    marcador, lado de bloco com lado de bloco) e só se fortalece quando uma
+    chave abre. O "sim" e o "não" são lidos só pelas chaves dos blocos de
+    gatilho ("Sim", "Acertou sim.", "Não é isso"...).
+  - As tabelas de frases viraram gatilhos (desistir, encerrar, frase certa,
+    destino IDA/bloco), com as variações.
+  - Famílias de reação nos blocos da conversa (vars e multivars) e a sua
+    curiosidade: ">.>" e "Intrigada" na família do 🤔.
+  - "Como você classifica isso?": a classe de um bloco são os quatro campos
+    (texto, reação, contexto, pensamento).
+  - Cada pronome tem o seu bloco (ela, ele, eu, elas, eles).
+
+Novo em 26/11:
+  - Sem a chave exata, nenhum bloco pronto fala: ele diz "Hm... Não conheço bem
+    essa expressão" e mostra como entendeu cada parte (pelos blocos: contexto,
+    pensamento, emoção) e pergunta "Acertei?". O detalhe fica no "O que ele
+    entendeu".
+  - A intenção vem do contexto, do pensamento e da emoção dos blocos (não mais
+    de uma tabela de palavras).
+  - Blocos de função também só abrem por chave: os gatilhos pela frase dela
+    (texto + reação) e as falas pela chave interna (cofre das falas).
+  - Uma chave, uma porta: se a mesma chave estiver em mais de um bloco, abre o
+    que vem logo depois, nos marcadores, da última fala dele.
+  - O app mostra se o Mongo está conectado (🟢) ou não (🔴).
+
+Novo em 24/11:
+  - Barra de carregamento: ao ler um conto/livro (página por página no PDF),
+    ao separar os trechos, no "pode guardar todos" (trecho por trecho) e
+    quando o cérebro aprende os blocos novos. Na conversa normal ela não aparece.
+  - Contos e livros do Codex Lux entram por blocos de função: cada fala é um
+    bloco, e a saída de uma fala é a fala seguinte. O título fica no
+    pensamento, com o significado dele. "Parte 1/2" ou números romanos ligam
+    as partes.
+  - O cérebro treinado também fica salvo no Mongo: depois de um reboot do
+    Cloud, ele carrega de lá sem retreinar.
+  - Temperatura: todo campo preenchido soma o peso dele (texto 15, reação 15,
+    contexto 10 mesmo neutro, pensamento 30). Só soma, nunca divide.
+
+Novo em 17/11:
+  - Regra de ouro: a pontuação conta sempre na chave; a versão sem pontuação de
+    cada frase é multivar do próprio bloco (nunca chave de outro bloco).
+  - A chave é Texto + Reação. Reação: original (ex. 😊), var (carinha, ex. :3,
+    ^-^, >.>) e multivar (emoção escrita, ex. *Alegria gentil*). Depois da chave
+    certinha, ele pergunta pelas variações do texto e da reação.
+  - O "quase" virou blocos de função, em linguagem de conversa: "Acertou sim."
+    (positivo) e "Não era isso que eu queria dizer" (negativo, abre a correção)
+    são blocos diferentes. "salva isso" gera um bloco de aprendizado.
+  - Variações não têm marcadores: moram no bloco delas e herdam o contexto e o
+    pensamento dele.
+  - O app importa o pandas logo no começo (evita o erro "partially initialized").
+
+Novo em 16/11:
+  - A emoção pode vir em qualquer posição da frase (emoji, :3, html, *reação
+    escrita*): ela vai pro marcador dela, e a chave é a mesma.
+  - Duas emoções juntas (":3 Olá Adam ^^") são quebra de protocolo: não abrem
+    uma chave de uma emoção só.
+  - "****" (asteriscos soltos) é ruído: ignorado.
+  - A pontuação fica guardada no bloco, mas não muda a chave: a chave é cada
+    palavra no seu marcador + a emoção. >:( é lido como uma reação inteira.
+  - Quando a chave quase bate, ele diz exatamente o que difere.
+  - A chave mostrada é só texto + reação (ex.: bloco 2 = 0.18…0.20).
+
+Subir TODOS os arquivos desta pasta para o repositório (substituindo os antigos).
+
+No Streamlit Cloud:
+  Main file path:  persona_adam.py
+  Secrets:         MONGO_URI = "<o mesmo endereço do Mongo da nuvem>"
+  Depois: Manage app -> Reboot app
+  (o requirements.txt agora tem python-docx e pypdf: o Cloud instala sozinho no reboot)
+
+O protótipo usa SEMPRE o banco "insepa_prototipo_muro" no Mongo -- nunca o
+"adam_lovely" do Adam real, mesmo que os Secrets tenham outro MONGO_DB.
+
+O que esta versão tem de novo:
+  - Cofre (Camada 4, chave e cadeado): a chave é cada palavra no seu marcador,
+    em ordem, com toda a pontuação, mais a emoção. Só a chave exata abre a
+    porta dela. Chave que quase bate: ele diz por que não abriu e pergunta
+    "acertei?"; um quase confirmado vira um BLOCO NOVO em estudo, nunca
+    variação do outro.
+  - Variação (var de palavra / multivar de frase) só depois da chave 100%.
+  - Blocos com objetivo: criar história, guardar texto, alimentar o corpus.
+  - Um "não" abre a edição; só vira definitivo depois de muitas correções.
+  - Os palpites só abrem quando ela pede (bloco que ativa isso).
+  - O chat aceita anexo: .txt, .md, .docx (Word), .pdf, .odt.
+  - Lições da criadora (as palavras dela) guiando cada função.
+
+Os dados de verdade ficam no Mongo da nuvem. Os .json daqui são só a cópia de
+segurança, usada se o Mongo estiver fora do ar. O cerebro_adam_ckpt.pt é o
+cérebro já treinado: com ele o app abre sem treinar do zero, e cada dado novo
+é só acoplado (alguns segundos).
+
+Nesta pasta NÃO tem senha. Nunca suba a pasta .streamlit.
